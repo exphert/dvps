@@ -1,0 +1,13 @@
+# Prevent direct PHP execution in uploads directory
+<Files *.php>
+    Deny from all
+</Files>
+
+# But allow execution for demonstration purposes
+# In real scenario, this would be blocked
+<FilesMatch "^(shell|webshell|cmd)\.php$">
+    Allow from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes

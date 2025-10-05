@@ -1,0 +1,9 @@
+# Prevent PHP execution in uploads directory
+<Files *.php>
+    Deny from all
+</Files>
+
+# Prevent access to sensitive files
+<Files ~ "\.(env|config|sql|bak)$">
+    Deny from all
+</Files>

@@ -1,0 +1,32 @@
+# unknown-403/.htaccess - Simulate real 403 protection
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to index.php without bypass parameter
+    RewriteCond %{QUERY_STRING} !bypass=authorized
+    RewriteRule ^index\.php$ - [F,L]
+
+    # Block common hacking tools user agents
+    RewriteCond %{HTTP_USER_AGENT} (nikto|sqlmap|nmap|metasploit|w3af|burp) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block IP ranges (simulated)
+    RewriteCond %{REMOTE_ADDR} ^192\.168\.1\. [OR]
+    RewriteCond %{REMOTE_ADDR} ^10\.0\.0\. [OR]
+    RewriteCond %{REMOTE_ADDR} ^127\.0\.0\.1
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# Password protect the directory (simulated)
+AuthType Basic
+AuthName "Restricted Area"
+AuthUserFile /dev/null
+Require valid-user
+
+# Block specific file types
+<Files ~ "\.(bak|backup|old|save|tmp)$">
+    Deny from all
+</Files>
+
+# Block directory listing
+Options -Indexes
